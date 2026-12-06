@@ -1,0 +1,125 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EUV Stage Simulator: wafer and reticle stage dynamics, feedforward, PID, LQG and constrained MPC, and image motion during a scan"
+type: software
+authors:
+  - name: "CommonCapital"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/CommonCapital/EUV-Stage-Simulator"
+url: "https://github.com/CommonCapital/EUV-Stage-Simulator"
+keywords:
+  - EUV lithography
+  - wafer stage
+  - reticle stage
+  - motion control
+  - feedforward
+  - LQG
+  - model predictive control
+  - moving average
+  - moving standard deviation
+abstract: >-
+  A tested Python library and interactive Streamlit app for the wafer and reticle
+  stages of a step-and-scan exposure tool as a sampled control problem. Each stage is
+  a rigid body in six degrees of freedom with flexible modes, decoupled into axes and
+  driven along jerk-limited step-and-scan references under force disturbances and
+  sensor noise with declared spectra. The package provides PID with sample-exact
+  feedforward, LQG with a disturbance-estimating Kalman filter and constrained model
+  predictive control with its own quadratic-programme solver, loop margins, and the
+  image motion the two stages produce at the wafer as moving average, moving standard
+  deviation and contrast loss. It is verified against closed forms, independent
+  methods and predictions from spectra; it is not validated against a measured stage
+  and is not the design of any real machine.
+references:
+  - type: article
+    title: "OSQP: an operator splitting solver for quadratic programs"
+    authors:
+      - family-names: "Stellato"
+        given-names: "Bartolomeo"
+      - family-names: "Banjac"
+        given-names: "Goran"
+      - family-names: "Goulart"
+        given-names: "Paul"
+      - family-names: "Bemporad"
+        given-names: "Alberto"
+      - family-names: "Boyd"
+        given-names: "Stephen"
+    journal: "Mathematical Programming Computation"
+    volume: 12
+    start: 637
+    year: 2020
+    doi: "10.1007/s12532-020-00179-2"
+  - type: article
+    title: "Guaranteed margins for LQG regulators"
+    authors:
+      - family-names: "Doyle"
+        given-names: "J."
+    journal: "IEEE Transactions on Automatic Control"
+    volume: 23
+    start: 756
+    year: 1978
+    doi: "10.1109/TAC.1978.1101812"
+  - type: article
+    title: "Robustness with observers"
+    authors:
+      - family-names: "Doyle"
+        given-names: "J."
+      - family-names: "Stein"
+        given-names: "G."
+    journal: "IEEE Transactions on Automatic Control"
+    volume: 24
+    start: 607
+    year: 1979
+    doi: "10.1109/TAC.1979.1102095"
+  - type: article
+    title: "A new approach to linear filtering and prediction problems"
+    authors:
+      - family-names: "Kalman"
+        given-names: "R. E."
+    journal: "Journal of Basic Engineering"
+    volume: 82
+    start: 35
+    year: 1960
+    doi: "10.1115/1.3662552"
+  - type: article
+    title: "Position control in lithographic equipment"
+    authors:
+      - family-names: "Butler"
+        given-names: "Hans"
+    journal: "IEEE Control Systems"
+    volume: 31
+    issue: 5
+    start: 28
+    year: 2011
+    doi: "10.1109/MCS.2011.941882"
+  - type: article
+    title: "Trajectory planning and feedforward design for electromechanical motion systems"
+    authors:
+      - family-names: "Lambrechts"
+        given-names: "Paul"
+      - family-names: "Boerlage"
+        given-names: "Matthijs"
+      - family-names: "Steinbuch"
+        given-names: "Maarten"
+    journal: "Control Engineering Practice"
+    volume: 13
+    start: 145
+    year: 2005
+    doi: "10.1016/j.conengprac.2004.02.010"
+  - type: article
+    title: "Constrained model predictive control: stability and optimality"
+    authors:
+      - family-names: "Mayne"
+        given-names: "D. Q."
+      - family-names: "Rawlings"
+        given-names: "J. B."
+      - family-names: "Rao"
+        given-names: "C. V."
+      - family-names: "Scokaert"
+        given-names: "P. O. M."
+    journal: "Automatica"
+    volume: 36
+    start: 789
+    year: 2000
+    doi: "10.1016/S0005-1098(99)00214-9"

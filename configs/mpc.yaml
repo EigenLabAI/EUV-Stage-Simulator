@@ -1,0 +1,17 @@
+# Same plant, limits, trajectory and seed as default.yaml; the scan axis of both
+# stages is under model predictive control, and the wafer stage has less force than
+# the scan asks for.
+scan:
+  fields: 3
+  step_acceleration: 18   # the x step stays inside the tighter limit
+wafer:
+  controller: pid_ff
+  scan_controller: mpc
+  horizon: 20
+  actuator_limit: 200    # N per actuator, 400 N along y: the scan asks for 421 N
+mask:
+  controller: pid_ff
+  scan_controller: mpc
+  bandwidth: 200
+tolerances: {ma: 1 nm, msd: 3 nm, focus: 20 nm, pitch: 44 nm}
+seed: 0

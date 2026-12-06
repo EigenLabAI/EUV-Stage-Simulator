@@ -1,0 +1,120 @@
+check,value,limit,kind,pass
+"plant: sampled step response of mass-spring-damper vs analytic, 5 damping ratios",2.863258935650391e-14,1e-09,<=,True
+plant: overshoot vs exp(-pi zeta / sqrt(1 - zeta^2)) (spec: 2 %),1.4501460343113752e-05,0.02,<=,True
+plant: 2 % settling time vs analytic response (spec: 2 %),0.001011987650586083,0.02,<=,True
+"plant: state-space frequency response vs closed-form transfer, two flexible modes",2.9718385101979914e-13,1e-09,<=,True
+plant: zero-order-hold sampling vs scipy.signal.cont2discrete,0.0,1e-10,<=,True
+plant: sampled response = continuous x half-sample delay below 200 Hz,0.0006587614704643458,0.003,<=,True
+"plant: general M, C, K builder equals the single-axis model",0.0,1e-12,<=,True
+6-DOF: mass matrix symmetric,0.0,1e-12,<=,True
+6-DOF: mass matrix positive definite (smallest eigenvalue),0.24977236199003766,0.0,>=,True
+6-DOF: force through the centre of gravity gives no angular acceleration,0.0,1e-12,<=,True
+6-DOF: and the centre of gravity accelerates at F/m,0.0,1e-12,<=,True
+6-DOF: sensor decoupling T_y S = I,9.127036921122139e-16,1e-12,<=,True
+6-DOF: decoupled plant is diag(1/m_i) (relative),5.6744732369730227e-14,1e-10,<=,True
+6-DOF: actuator and sensor geometry full rank,6.0,6.0,>=,True
+"trajectory: S-curve never exceeds its v, a, j limits (relative excess)",0.0,1e-09,<=,True
+trajectory: S-curve ends at the commanded distance,0.0,1e-09,<=,True
+"trajectory: position is the integral of velocity (rectangle rule, dt = 10 us)",0.000978716315382501,0.001,<=,True
+trajectory: seven-phase move time = d/v + v/a + a/j [s],0.0,1e-12,<=,True
+trajectory: lower acceleration or jerk limit never shortens the move,0.006037510887964226,0.0,>=,True
+scan: velocity constant while the gate is open,0.0,1e-12,<=,True
+scan: gate covers the exposed length,0.000571428571428548,0.0008571428571428571,<=,True
+scan: acceleration and jerk are zero in the gate,0.0,1e-09,<=,True
+plan: wafer x at rest while exposing,0.0,1e-12,<=,True
+plan: fields one field width apart in x,0.0,1e-12,<=,True
+plan: reticle reference = -4 x wafer scan coordinate,0.0,1e-15,<=,True
+plan: wafer reference inside a_max = 30 and j_max = 3000 (relative excess),0.0,1e-09,<=,True
+plan: velocity consistent with position (central difference),5.000000071454791e-06,2e-05,<=,True
+plan: scans alternate direction,-1.0,-1.0,<=,True
+disturbance: variance of the synthesised force vs integral of its spectrum,0.01790780270851622,0.02,<=,True
+"disturbance: Welch estimate / target spectrum, median over 2 Hz to 4 kHz",0.0068461148808632855,0.05,<=,True
+disturbance: resonant term peaks at its centre frequency [Hz],0.37109375,2.0,<=,True
+"disturbance: same seed, same sequence",0.0,0.0,<=,True
+"disturbance: different seed, different sequence",0.15221554630397235,1e-06,>=,True
+disturbance: amplitude scaling by 0.25 scales the rms by 0.25,0.0,1e-12,<=,True
+noise: white noise standard deviation,0.0014083797256035924,0.01,<=,True
+noise: quantisation error at most half a step,0.5000000000000003,0.500000001,<=,True
+margins: gain margin of 1/(s(s+1)(s+2)) = 6,1.242304481507972e-09,0.0001,<=,True
+margins: its phase margin vs root finding [deg],2.175503510670751e-08,0.001,<=,True
+"margins: integrator with delay, phase margin = 90 - wc tau [deg]",1.0925617743851035e-08,0.001,<=,True
+"margins: integrator with delay, gain margin = pi / (2 wc tau)",3.29172022972557e-10,0.0001,<=,True
+PID: crossover at the requested bandwidth (relative),0.02332435190995663,0.05,<=,True
+PID: phase margin with one sample of delay [deg],41.916216167082894,35.0,>=,True
+PID: gain margin [dB],15.962509541928178,6.0,>=,True
+"PID: frequency response formula vs the time-stepped controller, 3 frequencies",2.8269447601835597e-15,0.01,<=,True
+notch: gain at its centre = depth,1.734723475976807e-16,1e-09,<=,True
+notch: unity gain at low frequency,2.099488458640053e-07,0.0001,<=,True
+PID: constant 1 N force leaves no steady error [m],4.404736761844872e-22,1e-13,<=,True
+LQG: constant 1 N force leaves no steady error [m],4.792477673979104e-22,1e-13,<=,True
+anti-windup: back-calculation overshoots less than no protection (saturated step),0.11551335324855566,0.05,>=,True
+anti-windup: clamping overshoots less than no protection,0.1381181137649638,0.05,>=,True
+"feedforward: perfect model, no disturbance: error in the gate [m]",3.649858193455202e-15,1e-12,<=,True
+feedforward: sampled response lags by dt^2 a / 4 while accelerating (ratio),0.0016989992366168716,0.02,<=,True
+feedforward: sample-exact form beats the half-sample advance (peak ratio),663015.4591254753,1000.0,>=,True
+feedforward: without it the scan error is orders of magnitude larger,4154.661171856393,100.0,>=,True
+LQR: Riccati equation residual (relative),3.1701151655765613e-14,1e-09,<=,True
+LQR: closed-loop spectral radius below 1,0.9456397936325269,1.0,<=,True
+LQR: gain vs backward dynamic-programming recursion,3.7503459435794205e-13,1e-06,<=,True
+Kalman: steady covariance satisfies the Riccati equation (element-wise),9.696475455963923e-13,1e-09,<=,True
+Kalman: the same covariance from a start 1e4 times larger,6.242366173367333e-15,1e-09,<=,True
+Kalman: normalised innovation squared = 1 on a matched model,0.0073848242238570005,0.03,<=,True
+Kalman: reported position variance vs actual estimation error,0.0014565528259384841,0.05,<=,True
+Kalman: with a 2-sample sensor delay the present position is unbiased [m],2.2430088993727934e-13,3e-12,<=,True
+"PID: simulated rms error vs prediction from the spectra and |P S|, |T|",0.0033360871717678098,0.04,<=,True
+"LQG: simulated rms error vs prediction from the spectra and |P S|, |T|",0.0041621211743101405,0.04,<=,True
+"LQG, 4 samples of delay: simulated rms vs prediction (steady filter gain with delay states)",0.004069870125086972,0.04,<=,True
+LQG: phase margin with the default process noise [deg],43.500523603247416,40.0,>=,True
+"LQG: loop transfer recovery, margin gained by raising q_process [deg]",23.26406412014694,15.0,>=,True
+"QP: ADMM solution vs scipy trust-constr, 3 random problems",1.0921203996705486e-08,1e-06,<=,True
+"QP: optimality conditions (stationarity, feasibility, complementarity)",9.592412148346206e-10,1e-07,<=,True
+QP: badly scaled problem (weights 1e-15) vs bounded L-BFGS-B [N],5.388415047491435e-09,0.001,<=,True
+QP: crossed bounds are rejected,0.0,0.0,<=,True
+"MPC: without active constraints it reproduces LQG (force, relative)",1.3697758315340134e-12,1e-08,<=,True
+MPC: constrained first move vs bounded L-BFGS-B on the same QP [N],3.353761712787673e-12,0.001,<=,True
+MPC: commanded force never beyond the actuator limit [N],0.0,1e-06,<=,True
+MPC: clipped samples under a tight limit,0.0,0.0,<=,True
+LQG under the same limit asks for more than the actuator has (clipped samples),168.0,1.0,>=,True
+"MPC: error in the gate after the infeasible ramp, relative to clipped LQG",0.8187167616926001,1.0,<=,True
+MPC: travel limit respected when the reference lies beyond it [m],2.1567232524086037e-14,2e-09,<=,True
+MPC: and the stage does reach the limit,1.5965673227924526e-11,0.01,<=,True
+exposure: MSD of a sine over whole periods = a / sqrt(2),1.4654943925052066e-14,0.001,<=,True
+exposure: its MA vanishes [m],8.394590747706117e-23,1e-12,<=,True
+"fading: sinusoidal vibration, factor = |J0(2 pi a / p)|",3.6637359812630166e-15,1e-06,<=,True
+exposure: MA of a drift = value at the window centre,2.757268708510092e-16,1e-12,<=,True
+exposure: MSD of a drift D across the window = D / sqrt(12),2.8266553607325662e-05,0.0011130646164282888,<=,True
+"fading: linear drift, factor = Dirichlet kernel (|sinc(D/p)| in the limit)",1.1102230246251565e-16,1e-12,<=,True
+fading: and that is within 0.1 % of |sinc(D/p)|,6.91678784403571e-06,0.001,<=,True
+"fading: Gaussian motion, factor = exp(-2 pi^2 sigma^2 / p^2)",0.00011465874321658909,0.01,<=,True
+fading: Fourier-shift blur vs direct sum of shifted images,2.886579864025407e-15,1e-12,<=,True
+fading: contrast of the blurred image = contrast x fading factor,2.6645352591003757e-15,0.0001,<=,True
+fading: the blurred image moves by the phase of the factor (about MA) [m],1.6543612251060553e-24,1e-15,<=,True
+exposure: tophat window has unit sum and odd length,0.0,1e-12,<=,True
+exposure: trapezoid window has unit sum and odd length,2.220446049250313e-16,1e-12,<=,True
+exposure: gaussian window has unit sum and odd length,0.0,1e-12,<=,True
+"transform: reticle x, y displacement d appears as -d/4",0.0,1e-18,<=,True
+transform: reticle height d defocuses by d/16,0.0,1e-18,<=,True
+transform: reticle following the wafer at -4x leaves no image motion [m],0.0,1e-18,<=,True
+transform: wafer Rz moves the slit edge (x = 13 mm) by -Rz x in y,2.0679515313825692e-25,1e-18,<=,True
+transform: equal Rz of both stages cancels everywhere in the slit,0.0,1e-18,<=,True
+"transform: wafer Ry tilts the focus across the slit, z = -(-Ry x)",2.0679515313825692e-25,1e-18,<=,True
+contract: StageEngine implements the TimeEngine protocol,1.0,1.0,>=,True
+nominal run: no actuator saturation (samples),0.0,0.0,<=,True
+nominal run: peak actuator force / limit,0.631343344744935,1.0,<=,True
+"nominal run: wafer scan-axis error in the gate, rms [nm]",3.438398445438976,5.0,<=,True
+nominal run: every pose finite and the contract validates,1.0,1.0,>=,True
+"runtime: both stages, six axes each [us per sample]",60.560637663713244,400.0,<=,True
+"reproducibility: same seed, identical poses",0.0,0.0,<=,True
+reproducibility: another seed gives another realisation [m],1.175438686202671e-07,1e-11,>=,True
+engine: advancing in pieces equals one run,0.0,0.0,<=,True
+engine: restart from a checkpoint is bit-identical,0.0,0.0,<=,True
+engine: the checkpoint itself is not advanced by the restart,300.0,300.0,<=,True
+engine: a held 0.5 N external force is rejected (z error at the end) [nm],0.42442444056090906,0.5,<=,True
+"6-DOF: exact model, no disturbance: error of every axis in the gate [m, rad]",3.614730043066672e-16,1e-11,<=,True
+6-DOF: 5 mm centre-of-gravity error leaks the scan into Rx: peak / (m a dz / kp),0.046110906390617545,0.25,<=,True
+"6-DOF: and into no axis it cannot reach (x, z, Ry, Rz) [m, rad]",2.483262426350659e-18,1e-11,<=,True
+contract: covariance of a PID axis = sensor noise through the decoupling (relative),0.0,1e-12,<=,True
+contract: a pose with the wrong shape is rejected,0.0,0.0,<=,True
+contract: image motion validates; MSD non-negative,3.3053752514560805e-10,0.0,>=,True
+exposure: every valid sample has its whole window inside the gate,1.0,1.0,>=,True
+exposure: image y error is not larger than the two stages added in quadrature x 1.5 [nm],0.9983128985268173,1.5,<=,True

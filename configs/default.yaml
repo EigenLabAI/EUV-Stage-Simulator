@@ -1,0 +1,19 @@
+# Three fields, PID with model feedforward on every axis of both stages.
+scan:
+  fields: 3
+  field_length: 33 mm
+  field_width: 26 mm
+  slit_height: 2 mm
+  speed: 0.15          # m/s at the wafer
+  acceleration: 30     # m/s^2
+  jerk: 3000           # m/s^3
+  settle: 5 ms
+  sample_time: 100 us
+wafer:
+  controller: pid_ff
+  bandwidth: 150
+mask:
+  controller: pid_ff
+  bandwidth: 200
+tolerances: {ma: 1 nm, msd: 3 nm, focus: 20 nm, pitch: 44 nm}
+seed: 0
